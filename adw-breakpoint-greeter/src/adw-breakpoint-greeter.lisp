@@ -1,3 +1,9 @@
+(declaim (optimize (speed 0) (safety 2) (debug 3)))
+
+;; (ql:quickload :adw-breakpoint-greeter)
+(in-package #:adw-breakpoint-greeter)
+;; (main)
+
 (defun make-greeter ()
   (let* ((bin (adw:make-breakpoint-bin))
          (content (make-box :orientation +orientation-vertical+ :spacing 12))
