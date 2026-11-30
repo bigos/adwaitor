@@ -1,4 +1,4 @@
 (defpackage #:adw-breakpoint-greeter
-  (:use #:cl #:gtk4)
+  (:use #:cl)
   (:export
    main))
