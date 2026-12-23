@@ -6,7 +6,7 @@
 
 (defparameter *css-colors*
   '("yellow" "red" "orange" "green" "blue" "purple"
-    "pink" "cyan" "magenta" "brown" "gray" "black" "white")
+    "pink" "cyan" "magenta" "brown" "gray" "white")
   "Common CSS named colors available in the menu.")
 
 (defparameter *root-css-provider* nil
@@ -52,7 +52,7 @@
         (group (gio:make-simple-action-group))
         (select-action (gio:make-simple-action
                         :name "select"
-                        :parameter-type (glib:make-variant-type "s"))))
+                        :parameter-type (glib:make-variant-type :type-string "s"))))
     (gio:action-map-add-action group select-action)
     (gtk4:widget-insert-action-group window "color" group)
 
@@ -85,6 +85,11 @@
          (color-button (gtk4:make-menu-button)))
 
     (setf (gtk4:menu-button-label color-button) "Choose Color")
+
+    ;; Center the button horizontally within its allocation, and push it down from the top bar
+    (setf (gtk4:widget-halign color-button) gtk4:+align-center+
+          (gtk4:widget-halign button-box) gtk4:+align-center+
+          (gtk4:widget-margin-top button-box) 24)
 
     ;; Center the button horizontally within its allocation
     (setf (gtk4:widget-halign color-button) gtk4:+align-center+
