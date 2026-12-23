@@ -10,7 +10,7 @@
 
 (defparameter *css-colors*
   '("yellow" "red" "orange" "green" "blue" "purple"
-    "pink" "cyan" "magenta" "brown" "gray"))
+    "pink" "cyan" "magenta" "brown" "gray" "white" "black"))
 
 (defparameter *root-css-provider* nil)
 (defparameter *current-color* "yellow")
