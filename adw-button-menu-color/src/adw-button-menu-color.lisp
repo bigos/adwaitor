@@ -22,20 +22,23 @@
                                  (format nil "box.~a { background-color: ~a; background-image: none; }"
                                          (color-class c) c))
                                *css-colors*))))
-      (gtk4:css-provider-load-from-data provider css)
-      (gtk4:style-context-add-provider-for-display
-       (gtk4:widget-display widget)
-       provider
-       gtk4:+style-provider-priority-application+)
+      (gtk4:css-provider-load-from-data provider
+                                        css)
+      (gtk4:style-context-add-provider-for-display (gtk4:widget-display widget)
+                                                   provider
+                                                   gtk4:+style-provider-priority-application+)
       (setf *root-css-provider* provider))))
 
 (defun apply-root-color (root-box status-label color)
+  "Change the CSS color of the widget."
+  ;; remove previous color
   (when *current-color*
     (gtk4:widget-remove-css-class root-box (color-class *current-color*)))
+  ;; set the color
   (setf *current-color* color)
   (gtk4:widget-add-css-class root-box (color-class color))
-  (setf (gtk4:label-text status-label) (format nil "Color: ~a" color))
-  (warn "color selected: ~a" color))
+  ;; adjust the status label
+  (setf (gtk4:label-text status-label) (format nil "Color: ~a" color)))
 
 (defun build-color-menu-and-actions (window root-box status-label)
   (let ((menu (gio:make-menu))
@@ -65,6 +68,7 @@
          (button-box (gtk4:make-box :orientation gtk4:+orientation-horizontal+ :spacing 16))
          (status-label (gtk4:make-label :str "Color: yellow"))
          (color-button (gtk4:make-menu-button)))
+
     (setf (gtk4:menu-button-label color-button) "Choose Color"
           (gtk4:widget-halign color-button) gtk4:+align-center+
           (gtk4:widget-halign button-box) gtk4:+align-center+
