@@ -34,9 +34,10 @@
                                     :spacing 8))
          (status-label (gtk4:make-label :str "Press counter buttons please"))
          (provider (gtk4:make-css-provider))
-         (provider-css (format nil "~A~%~A"
-                               ".my-label-negative { background-color: red; padding: 1em; }"
-                               ".my-label-positive { background-color: lime; padding: 1em; }")))
+         (provider-css (format nil "~A~%~A~%~A"
+                               ".my-label-zero     { background-color: white; padding: 10px; }"
+                               ".my-label-negative { background-color: red; padding: 10px; }"
+                               ".my-label-positive { background-color: lime; padding: 10px; }")))
 
     (labels ((update-counter (delta)
                (incf counter delta)
@@ -62,6 +63,8 @@
       (gtk4:style-context-add-provider-for-display (gtk4:widget-display window)
                                                    provider
                                                    gtk4:+style-provider-priority-application+)
+      ;; Initial state so CSS matches before the first click
+      (gtk4:widget-add-css-class status-label "my-label-zero")
 
       ;; Assemble buttons and main content
       (gtk4:box-append button-row
