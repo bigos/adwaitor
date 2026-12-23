@@ -4,6 +4,10 @@
 (in-package #:adw-button-menu-color)
 ;;; (main)
 
+;; inspired by
+;; https://drcuis.github.io/DesignGUI/Menu.html
+;; Figure 4.8
+
 (defparameter *css-colors*
   '("yellow" "red" "orange" "green" "blue" "purple"
     "pink" "cyan" "magenta" "brown" "gray" "white"))
