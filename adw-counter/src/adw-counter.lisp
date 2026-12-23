@@ -35,8 +35,8 @@
          (status-label (gtk4:make-label :str "Press counter buttons please"))
          (provider (gtk4:make-css-provider))
          (provider-css (format nil "~A~%~A"
-                               ".my-label-negative { background-color: red; }"
-                               ".my-label-positive { background-color: lime; }")))
+                               ".my-label-negative { background-color: red; padding: 1em; }"
+                               ".my-label-positive { background-color: lime; padding: 1em; }")))
 
     (labels ((update-counter (delta)
                (incf counter delta)
