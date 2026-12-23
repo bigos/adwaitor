@@ -10,7 +10,7 @@
 
 (defparameter *css-colors*
   '("yellow" "red" "orange" "green" "blue" "purple"
-    "pink" "cyan" "magenta" "brown" "gray" "white"))
+    "pink" "cyan" "magenta" "brown" "gray"))
 
 (defparameter *root-css-provider* nil)
 (defparameter *current-color* "yellow")
@@ -20,14 +20,18 @@
 
 (defun install-root-css (widget)
   (unless *root-css-provider*
-    (let ((provider (gtk4:make-css-provider))
-          (css (format nil "~{~a~^~%~}"
-                       (mapcar (lambda (c)
-                                 (format nil "box.~a { background-color: ~a; background-image: none; }"
-                                         (color-class c) c))
-                               *css-colors*))))
-      (gtk4:css-provider-load-from-data provider
-                                        css)
+    (let* ((provider (gtk4:make-css-provider))
+           (color-rules
+             (mapcar (lambda (c)
+                       (format nil "box.~a { background-color: ~a; background-image: none; }"
+                               (color-class c) c))
+                     *css-colors*))
+           (button-css
+             (list "menubutton.color-chooser-btn > button { background-color: #3a3a3c; background-image: none; color: #ffffff; }"
+                   "menubutton.color-chooser-btn > button:hover { background-color: #4a4a4d; background-image: none; }"
+                   "menubutton.color-chooser-btn > button:active { background-color: #2a2a2c; background-image: none; }"))
+           (css (format nil "~{~a~^~%~}" (append color-rules button-css))))
+      (gtk4:css-provider-load-from-data provider css)
       (gtk4:style-context-add-provider-for-display (gtk4:widget-display widget)
                                                    provider
                                                    gtk4:+style-provider-priority-application+)
@@ -79,6 +83,8 @@
           (gtk4:widget-margin-top button-box) 24
           (gtk4:menu-button-menu-model color-button)
           (build-color-menu-and-actions window root-box status-label))
+    (gtk4:widget-add-css-class color-button "color-chooser-btn")
+
 
     (install-root-css root-box)
     (gtk4:widget-add-css-class root-box (color-class *current-color*))
