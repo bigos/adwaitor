@@ -32,10 +32,21 @@
          (root-box (gtk4:make-box :orientation gtk4:+orientation-vertical+ :spacing 12))
          (button-row (gtk4:make-box :orientation gtk4:+orientation-horizontal+
                                     :spacing 8))
-         (status-label (gtk4:make-label :str "Press counter buttons please")))
+         (status-label (gtk4:make-label :str "Press counter buttons please"))
+         (provider (gtk4:make-css-provider))
+         (provider-css (format nil "~A~%~A"
+                               ".my-label-negative { background-color: red; }"
+                               ".my-label-positive { background-color: lime; }")))
 
     (labels ((update-counter (delta)
                (incf counter delta)
+               (loop for the-class in (gtk4:widget-css-classes status-label)
+                     do
+                        (gtk4:widget-remove-css-class status-label the-class))
+
+               (gtk4:widget-add-css-class status-label (if (< counter 0)
+                                                           "my-label-negative"
+                                                           "my-label-positive"))
                (setf (gtk4:label-text status-label) (princ-to-string counter))))
 
       ;; Configure layout properties
@@ -45,6 +56,12 @@
             (gtk4:widget-vexpand-p status-label) t
             (gtk4:widget-halign status-label) gtk4:+align-center+
             (gtk4:widget-valign status-label) gtk4:+align-center+)
+
+      ;; Attach CSS provider to the display
+      (gtk4:css-provider-load-from-string provider provider-css)
+      (gtk4:style-context-add-provider-for-display (gtk4:widget-display window)
+                                                   provider
+                                                   gtk4:+style-provider-priority-application+)
 
       ;; Assemble buttons and main content
       (gtk4:box-append button-row
